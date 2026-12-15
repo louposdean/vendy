@@ -3209,8 +3209,7 @@ function enterAnswer(){
             stats.streak+=1;stats.bestStreak=Math.max(stats.bestStreak,stats.streak);
             stats.dailySolvedKeys.push(`day_${dayN}`);
             // Reveal today's theme!
-            const badge=document.getElementById('theme-badge');
-            if(badge&&badge.textContent){badge.style.display='block';}
+            try{refreshIntroState();}catch(e){}
             setTimeout(()=>{try{showThemeReveal(dayN);}catch(e){}},2200);
           }
           saveStats();
@@ -4013,8 +4012,11 @@ function refreshIntroState(){
       '2027-01-31':"🌍 World Leprosy Day",
     };
     const theme=themes[key];
-    if(theme){badge.textContent=theme;badge.style.display='inline-block';}  // visible on intro screen
-    else{badge.style.display='none';}
+    // Theme stays hidden until all three of today's puzzles are solved
+    let allSolved=false;
+    try{const _pr=loadArchiveProgress(),_n=getDailyNum();allSolved=['e','m','h'].every(k=>_pr[`daily_${_n}_${k}`]?.solved);}catch(e){}
+    if(theme&&allSolved){badge.textContent=theme;badge.style.display='inline-block';}
+    else{badge.textContent='';badge.style.display='none';}
   }
 }
 function showIntro(){stopTimer();timerElapsed=0;updateTimerDisplay();introScreen.classList.add("active");gameShell.classList.remove("active");refreshIntroState();renderChallengeCards();updateEMHHeader();}
