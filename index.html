@@ -169,6 +169,7 @@
     .right-field .field-label { color:rgba(245,80,160,1); font-weight:900; }
     .tile-row { display:flex; flex-wrap:nowrap; gap:clamp(3px,1vw,6px); min-height:36px; width:100%; }
     .tile-row.left { justify-content:flex-start; }
+    .amp-sep { align-self:center; font-weight:900; font-size:clamp(18px,5vw,26px); color:var(--text); padding:0 2px; line-height:1; }
     .tile-row.right { justify-content:flex-end; }
     .tile { width:clamp(30px,8.7vw,46px); height:clamp(30px,8.7vw,46px); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:clamp(15px,4.2vw,22px); font-weight:900; border:2.5px solid; flex:0 0 auto; transition:transform .12s; text-transform:uppercase; font-family:'Nunito',sans-serif; position:relative; z-index:20; pointer-events:auto; touch-action:manipulation; }
     .tile.blue-row { background:rgba(79,120,255,.72); border-color:rgba(79,120,255,.9); color:#000; }
@@ -1894,6 +1895,99 @@ const puzzles = [
     {id:904,topic:"Fun & Games 🎮",stars:7,leftLetters:['E','F'],overlapLetters:['R'],rightLetters:['H','O','T','W'],leftAnswer:"FREE",rightAnswer:"THROW",fact:"Larry Bird was one of the greatest free throw shooters in NBA history finishing his career with an 88.6 percent free throw percentage."},
     {id:905,topic:"Fun & Games 🎮",stars:8,leftLetters:['H'],overlapLetters:['E','R','T'],rightLetters:['I','N','O','P'],leftAnswer:"THREE",rightAnswer:"POINTER",fact:"Larry Bird was known for his deadly three-point shooting and won three consecutive NBA Three-Point Contest titles from 1986 to 1988."},
     {id:906,topic:"Daily Life 🗓️",stars:7,leftLetters:['V'],overlapLetters:['E','N'],rightLetters:['B','M','R','U'],leftAnswer:"EVEN",rightAnswer:"NUMBER",fact:"Even numbers are integers divisible by two. The number zero is considered even as it satisfies the definition of being divisible by two with no remainder."},
+    {id:907,topic:"Food & Drink 🍔",stars:7,amp:1,leftLetters:['A','M'],overlapLetters:['J','S'],rightLetters:['E','L','Y'],leftAnswer:"JAMS",rightAnswer:"JELLYS",fact:"Jam is made from crushed fruit while jelly is made from strained fruit juice, which is why jelly is smooth and jam has bits of fruit."},
+    {id:908,topic:"Food & Drink 🍔",stars:7,amp:1,leftLetters:['D','I'],overlapLetters:['E','R'],rightLetters:['F','H','S'],leftAnswer:"DRIED",rightAnswer:"FRESH",fact:"Drying fruit removes most of its water, which concentrates the sugars and lets it keep for months."},
+    {id:909,topic:"Food & Drink 🍔",stars:6,leftLetters:['F','R','U'],overlapLetters:['I','T'],rightLetters:['P'],leftAnswer:"FRUIT",rightAnswer:"PIT",fact:"Peaches, cherries and plums are called stone fruits because each has a hard pit around a single seed."},
+    {id:910,topic:"Food & Drink 🍔",stars:5,leftLetters:['R'],overlapLetters:['A','M','O'],rightLetters:['T'],leftAnswer:"ROMA",rightAnswer:"TOMATO",fact:"Roma tomatoes are plum-shaped with thick flesh and few seeds, which makes them a favourite for sauces and canning."},
+    {id:911,topic:"Food & Drink 🍔",stars:7,leftLetters:['D'],overlapLetters:['I','L'],rightLetters:['C','E','K','P'],leftAnswer:"DILL",rightAnswer:"PICKLE",fact:"Dill pickles are cucumbers preserved in a salty brine flavoured with dill, and many people drink the leftover pickle juice."},
+    {id:912,topic:"Food & Drink 🍔",stars:6,leftLetters:['R','Y'],overlapLetters:['E','G'],rightLetters:['O','S'],leftAnswer:"GREY",rightAnswer:"GOOSE",fact:"Grey Goose vodka is made in France from wheat, and the brand was created by American businessman Sidney Frank in 1997."},
+    {id:913,topic:"TV & Pop Culture 📺",stars:5,leftLetters:['T'],overlapLetters:['A','R','S'],rightLetters:['W'],leftAnswer:"STAR",rightAnswer:"WARS",fact:"Star Wars premiered in 1977 and grew into one of the highest-grossing film franchises of all time."},
+    {id:914,topic:"TV & Pop Culture 📺",stars:5,leftLetters:['I','M'],overlapLetters:['C','O'],rightLetters:['N'],leftAnswer:"COMIC",rightAnswer:"CON",fact:"San Diego Comic-Con began in 1970 as a small gathering of comic book fans and now draws well over 100,000 people each year."},
+    {id:915,topic:"Travel ✈️",stars:7,leftLetters:['A','C','E'],overlapLetters:['P','S'],rightLetters:['H','I'],leftAnswer:"SPACE",rightAnswer:"SHIP",fact:"Yuri Gagarin became the first person in space in 1961 aboard the Vostok 1 spacecraft and orbited Earth once in about 108 minutes."},
+    {id:916,topic:"TV & Pop Culture 📺",stars:6,leftLetters:['E'],overlapLetters:['H','T'],rightLetters:['B','I','O'],leftAnswer:"THE",rightAnswer:"HOBBIT",fact:"J.R.R. Tolkien published The Hobbit in 1937, and it grew from a sentence he scribbled on a student exam paper."},
+    {id:917,topic:"What to Wear 👕",stars:6,leftLetters:['A','B','R'],overlapLetters:['E'],rightLetters:['F','T'],leftAnswer:"BARE",rightAnswer:"FEET",fact:"Hobbits are famous for going barefoot, and Tolkien described their feet as having tough leathery soles and thick curling hair on top."},
+    {id:918,topic:"Travel ✈️",stars:9,leftLetters:['D','I','L','M'],overlapLetters:['E'],rightLetters:['A','H','R','T'],leftAnswer:"MIDDLE",rightAnswer:"EARTH",fact:"Peter Jackson filmed his Lord of the Rings movies across New Zealand, which stood in for Middle-earth."},
+    {id:919,topic:"Food & Drink 🍔",stars:7,leftLetters:['E','M','T'],overlapLetters:['A'],rightLetters:['B','L','S'],leftAnswer:"MEAT",rightAnswer:"BALLS",fact:"Spaghetti and meatballs is thought to be an Italian-American creation, since meatballs in Italy are usually served on their own."},
+    {id:920,topic:"Food & Drink 🍔",stars:5,leftLetters:['L'],overlapLetters:['E'],rightLetters:['D','N','T'],leftAnswer:"EL",rightAnswer:"DENTE",fact:"Al dente is Italian for to the tooth and describes pasta that is cooked but still has a slight bite."},
+    {id:921,topic:"Food & Drink 🍔",stars:9,leftLetters:['C','G','I','L'],overlapLetters:['A','R'],rightLetters:['B','D','E'],leftAnswer:"GARLIC",rightAnswer:"BREAD",fact:"Garlic bread is usually made by spreading butter and garlic on a split loaf and baking it until golden."},
+    {id:922,topic:"TV & Pop Culture 📺",stars:8,leftLetters:['C','E','M','Y'],overlapLetters:['A','D'],rightLetters:['R','W'],leftAnswer:"ACADEMY",rightAnswer:"AWARD",fact:"The first Academy Awards were handed out in 1929 at a private dinner at the Hollywood Roosevelt Hotel, with 15 awards given."},
+    {id:923,topic:"TV & Pop Culture 📺",stars:10,leftLetters:['E','M','O','V'],overlapLetters:['I'],rightLetters:['C','P','R','S','T'],leftAnswer:"MOVIE",rightAnswer:"SCRIPT",fact:"A screenplay page is timed at roughly one minute of screen time, which is why feature scripts usually run 90 to 120 pages."},
+    {id:924,topic:"TV & Pop Culture 📺",stars:10,leftLetters:['D','L','O','W'],overlapLetters:['G','I'],rightLetters:['H','N','T','U'],leftAnswer:"GOODWILL",rightAnswer:"HUNTING",fact:"Matt Damon and Ben Affleck wrote Good Will Hunting and won the Oscar for Best Original Screenplay for it in 1998."},
+    {id:925,topic:"TV & Pop Culture 📺",stars:9,leftLetters:['F','H','S'],overlapLetters:['E','R'],rightLetters:['C','I','N','P'],leftAnswer:"FRESH",rightAnswer:"PRINCE",fact:"The Fresh Prince of Bel-Air starred Will Smith and ran for six seasons on NBC from 1990 to 1996."},
+    {id:926,topic:"Fun & Games 🎮",stars:6,leftLetters:['H','R'],overlapLetters:['O','S','T'],rightLetters:['P'],leftAnswer:"SHORT",rightAnswer:"STOP",fact:"A shortstop is the baseball infielder positioned between second and third base, and the position is number 6 in scorekeeping."},
+    {id:927,topic:"People 👤",stars:6,leftLetters:['C','O'],overlapLetters:['M','N'],rightLetters:['A','E'],leftAnswer:"COMMON",rightAnswer:"NAME",fact:"Smith is one of the most common surnames in the English-speaking world, and it comes from the trade of working metal."},
+    {id:928,topic:"Fun & Games 🎮",stars:8,leftLetters:['C','I','K','R'],overlapLetters:['T'],rightLetters:['H','O','S'],leftAnswer:"TRICK",rightAnswer:"SHOT",fact:"The Harlem Globetrotters were formed in 1926 and are known for dazzling ball handling and trick shots."},
+    {id:929,topic:"Fun & Games 🎮",stars:8,leftLetters:['O','U'],overlapLetters:['B','D','E','L'],rightLetters:['I','R'],leftAnswer:"DOUBLE",rightAnswer:"DRIBBLE",fact:"In basketball a double dribble is a violation for dribbling with both hands at once or for stopping and starting to dribble again."},
+    {id:930,topic:"What to Wear 👕",stars:9,leftLetters:['D','E','I','P'],overlapLetters:['R','S','T'],rightLetters:['H','O'],leftAnswer:"STRIPED",rightAnswer:"SHORTS",fact:"The Harlem Globetrotters are famous for their red, white and blue uniforms."},
+    {id:931,topic:"Daily Life 🗓️",stars:4,leftLetters:['P'],overlapLetters:['A','S'],rightLetters:['G'],leftAnswer:"PASS",rightAnswer:"GAS",fact:"Most people pass gas somewhere around 14 times a day, according to medical estimates."},
+    {id:932,topic:"Daily Life 🗓️",stars:5,leftLetters:['H','O'],overlapLetters:['T'],rightLetters:['B','U'],leftAnswer:"HOT",rightAnswer:"TUB",fact:"Hot tubs are usually kept at about 100 to 104 degrees Fahrenheit, and health experts suggest limiting a soak to around 15 minutes."},
+    {id:933,topic:"Daily Life 🗓️",stars:8,leftLetters:['D','P'],overlapLetters:['E'],rightLetters:['A','K','O','R','S'],leftAnswer:"DEEP",rightAnswer:"SOAKER",fact:"A deep soaking tub is built to hold more water than a standard tub so a bather can sink in up to the shoulders."},
+    {id:934,topic:"Food & Drink 🍔",stars:6,leftLetters:['P'],overlapLetters:['O','T'],rightLetters:['A','R','S'],leftAnswer:"POT",rightAnswer:"ROAST",fact:"Pot roast uses a tougher, cheaper cut of beef that is braised slowly in liquid until it turns tender, a classic for Sunday dinner."},
+    {id:935,topic:"Daily Life 🗓️",stars:8,leftLetters:['A','B','E'],overlapLetters:['L','T'],rightLetters:['C','H','O'],leftAnswer:"TABLE",rightAnswer:"CLOTH",fact:"Tablecloths have been used on dining tables for centuries, and fine linen ones were long a sign of a well-off household."},
+    {id:936,topic:"Food & Drink 🍔",stars:9,leftLetters:['C','E','H','Y'],overlapLetters:['S'],rightLetters:['A','G','L','N'],leftAnswer:"CHEESY",rightAnswer:"LASAGNA",fact:"Lasagna is one of Italy's oldest pasta dishes and is built from layers of pasta sheets, sauce and cheese."},
+    {id:937,topic:"Food & Drink 🍔",stars:9,leftLetters:['L','M','O','Y'],overlapLetters:['D'],rightLetters:['A','B','E','R'],leftAnswer:"MOLDY",rightAnswer:"BREAD",fact:"The mold on bread is a fungus whose spores can spread through the whole loaf, so tossing only the fuzzy slice is not enough."},
+    {id:938,topic:"Daily Life 🗓️",stars:8,leftLetters:['A','E','R'],overlapLetters:['P'],rightLetters:['C','I','L','S'],leftAnswer:"PAPER",rightAnswer:"CLIPS",fact:"Norwegians wore paper clips on their lapels during World War II as a quiet symbol of unity against the occupation."},
+    {id:939,topic:"Daily Life 🗓️",stars:5,amp:1,leftLetters:['O'],overlapLetters:['D','S'],rightLetters:['E','N'],leftAnswer:"ODDS",rightAnswer:"ENDS",fact:"Odds and ends is an old English phrase for small leftover items, and a cluttered desk drawer is where many of them end up."},
+    {id:940,topic:"Travel ✈️",stars:8,leftLetters:['A','D','M','R'],overlapLetters:['E','L'],rightLetters:['I','S'],leftAnswer:"EMERALD",rightAnswer:"ISLE",fact:"Ireland is nicknamed the Emerald Isle for its lush green landscape, and about 10 percent of Irish people have red hair."},
+    {id:941,topic:"Nature 🌿",stars:5,leftLetters:['S'],overlapLetters:['N','U'],rightLetters:['B','R'],leftAnswer:"SUN",rightAnswer:"BURN",fact:"People with red hair and fair skin burn more easily because their skin has less of the dark pigment that helps block UV rays."},
+    {id:942,topic:"People 👤",stars:7,leftLetters:['K','L','R'],overlapLetters:['C','E','F'],rightLetters:['A'],leftAnswer:"FRECKLE",rightAnswer:"FACE",fact:"Freckles are small patches of extra pigment brought out by sun exposure, and they are especially common in people with red hair."},
+    {id:943,topic:"Fun & Games 🎮",stars:9,amp:1,leftLetters:['A','C','H','R','T'],overlapLetters:['S'],rightLetters:['F','I','N'],leftAnswer:"SCRATCH",rightAnswer:"SNIFF",fact:"Scratch and sniff stickers hold tiny fragrance-filled microcapsules that burst when scratched and release the scent."},
+    {id:944,topic:"Daily Life 🗓️",stars:7,leftLetters:['C','F','P','R'],overlapLetters:['E','T'],rightLetters:['S'],leftAnswer:"PERFECT",rightAnswer:"TEST",fact:"Teachers have long used stickers and gold stars to reward students, and a perfect test score often earned one."},
+    {id:945,topic:"Daily Life 🗓️",stars:8,leftLetters:['L','O','P','T'],overlapLetters:['A'],rightLetters:['C','E','S'],leftAnswer:"LAPTOP",rightAnswer:"CASE",fact:"Covering a laptop case with stickers has become a popular way to show off your interests and personality."},
+    {id:946,topic:"Nature 🌿",stars:6,leftLetters:['C','T'],overlapLetters:['A'],rightLetters:['E','R','S'],leftAnswer:"CAT",rightAnswer:"EARS",fact:"A cat's ears can rotate up to 180 degrees, and each ear has more than 30 muscles controlling its movement."},
+    {id:947,topic:"Nature 🌿",stars:9,leftLetters:['U','Y'],overlapLetters:['F','R'],rightLetters:['D','E','I','N','S'],leftAnswer:"FURRY",rightAnswer:"FRIENDS",fact:"Dogs have lived alongside humans for at least 15,000 years, making them our oldest animal companions."},
+    {id:948,topic:"What to Wear 👕",stars:6,leftLetters:['R','Y'],overlapLetters:['A'],rightLetters:['B','N','S'],leftAnswer:"RAY",rightAnswer:"BANS",fact:"Ray-Ban sunglasses debuted in the 1930s, created for American pilots to cut the glare of the sun."},
+    {id:949,topic:"Food & Drink 🍔",stars:10,leftLetters:['D','F','I','L'],overlapLetters:['A','O','R'],rightLetters:['E','G','N'],leftAnswer:"FLORIDA",rightAnswer:"ORANGE",fact:"Florida's orange groves are so famous that the orange blossom was chosen as the state flower in 1909."},
+    {id:950,topic:"Daily Life 🗓️",stars:9,leftLetters:['A','I','J'],overlapLetters:['N'],rightLetters:['B','D','E','L','R'],leftAnswer:"NINJA",rightAnswer:"BLENDER",fact:"A powerful blender can spin its blades at over 20,000 rotations per minute, enough to crush ice in seconds."},
+    {id:951,topic:"Food & Drink 🍔",stars:9,amp:1,leftLetters:['A','I','N','P'],overlapLetters:['E','L'],rightLetters:['C','R','Y'],leftAnswer:"PINEAPPLE",rightAnswer:"CELERY",fact:"Celery is about 95 percent water, which is why it makes a popular base for fresh green juices."},
+    {id:952,topic:"Food & Drink 🍔",stars:9,leftLetters:['A','L','T'],overlapLetters:['I','N'],rightLetters:['D','E','G','W'],leftAnswer:"ITALIAN",rightAnswer:"WEDDING",fact:"Italian wedding soup comes from the phrase minestra maritata, meaning married soup, because its greens and meats go so well together."},
+    {id:953,topic:"Food & Drink 🍔",stars:7,leftLetters:['F','H','I'],overlapLetters:['S'],rightLetters:['E','T','W'],leftAnswer:"FISH",rightAnswer:"STEW",fact:"Bouillabaisse began as a humble fishermen's stew in the French port city of Marseille."},
+    {id:954,topic:"Food & Drink 🍔",stars:9,leftLetters:['C','H','I','K'],overlapLetters:['E','N'],rightLetters:['D','L','O'],leftAnswer:"CHICKEN",rightAnswer:"NOODLE",fact:"Chicken noodle soup is a classic comfort food that has been served to people with colds for generations."},
+    {id:955,topic:"Nature 🌿",stars:7,leftLetters:['B','L','W'],overlapLetters:['E','O'],rightLetters:['R','Z'],leftAnswer:"BELOW",rightAnswer:"ZERO",fact:"Water freezes at 0 degrees Celsius, which is why temperatures below zero turn falling moisture into snow."},
+    {id:956,topic:"Nature 🌿",stars:8,leftLetters:['A','I','M','N','U'],overlapLetters:['O','T'],rightLetters:['P'],leftAnswer:"MOUNTAIN",rightAnswer:"TOP",fact:"The summit of Mount Everest is about 8,849 metres above sea level, and temperatures there can fall below minus 30 Celsius."},
+    {id:957,topic:"Daily Life 🗓️",stars:8,leftLetters:['A','C','R','T'],overlapLetters:['O'],rightLetters:['E','N','S'],leftAnswer:"CARROT",rightAnswer:"NOSE",fact:"A carrot nose is the classic finishing touch on a snowman, usually paired with coal or pebbles for the eyes."},
+    {id:958,topic:"Food & Drink 🍔",stars:7,leftLetters:['E','H','N','Y'],overlapLetters:['O'],rightLetters:['P','T'],leftAnswer:"HONEY",rightAnswer:"POT",fact:"Winnie-the-Pooh's love of honey made the honey pot one of the best-known parts of A. A. Milne's stories, first published in 1926."},
+    {id:959,topic:"What to Wear 👕",stars:7,leftLetters:['A','E','R'],overlapLetters:['B'],rightLetters:['M','O','T'],leftAnswer:"BARE",rightAnswer:"BOTTOM",fact:"Disney's Winnie the Pooh is famous for wearing a short red shirt and no pants."},
+    {id:960,topic:"Nature 🌿",stars:7,leftLetters:['N','O','W'],overlapLetters:['B','R'],rightLetters:['A','E'],leftAnswer:"BROWN",rightAnswer:"BEAR",fact:"Winnie-the-Pooh was named after Winnipeg, a real black bear from Canada who lived at the London Zoo."},
+    {id:961,topic:"Food & Drink 🍔",stars:6,leftLetters:['E','S','V'],overlapLetters:['O','T'],rightLetters:['P'],leftAnswer:"STOVE",rightAnswer:"TOP",fact:"Popcorn kernels pop when the water inside turns to steam, and they need to reach about 180 degrees Celsius for the hull to burst."},
+    {id:962,topic:"Food & Drink 🍔",stars:8,leftLetters:['D','L','O'],overlapLetters:['B','E','U'],rightLetters:['R','T'],leftAnswer:"DOUBLE",rightAnswer:"BUTTER",fact:"Popcorn became a movie theatre favourite during the Great Depression because it was cheap and filling."},
+    {id:963,topic:"Food & Drink 🍔",stars:8,leftLetters:['A','C','G','H','O'],overlapLetters:['I'],rightLetters:['M','X'],leftAnswer:"CHICAGO",rightAnswer:"MIX",fact:"Chicago mix combines cheese popcorn with caramel popcorn and is a signature snack of the city."},
+    {id:964,topic:"Food & Drink 🍔",stars:11,leftLetters:['A','H','L','M','O','U'],overlapLetters:['I'],rightLetters:['E','F','R','S'],leftAnswer:"HALLOUMI",rightAnswer:"FRIES",fact:"Halloumi is a Cypriot cheese with such a high melting point that it can be grilled or fried without melting."},
+    {id:965,topic:"Food & Drink 🍔",stars:8,leftLetters:['C','H','T'],overlapLetters:['D','U'],rightLetters:['A','G','O'],leftAnswer:"DUTCH",rightAnswer:"GOUDA",fact:"Gouda is named after the Dutch city of Gouda, where the cheese was traded at the market."},
+    {id:966,topic:"Food & Drink 🍔",stars:9,leftLetters:['D','E','R'],overlapLetters:['A','H','S'],rightLetters:['C','N','O'],leftAnswer:"SHARED",rightAnswer:"NACHOS",fact:"Nachos were invented in 1943 in Piedras Negras, Mexico, by a maitre d' named Ignacio Nacho Anaya."},
+    {id:967,topic:"What to Wear 👕",stars:8,leftLetters:['G','O','Y'],overlapLetters:['A'],rightLetters:['N','P','S','T'],leftAnswer:"YOGA",rightAnswer:"PANTS",fact:"Yoga pants are made from stretchy fabric, which is why they became everyday wear far beyond the yoga studio."},
+    {id:968,topic:"What to Wear 👕",stars:7,leftLetters:['G','R','Y'],overlapLetters:['E'],rightLetters:['C','F','L'],leftAnswer:"GREY",rightAnswer:"FLEECE",fact:"Fleece was developed in 1979 as a lightweight synthetic alternative to wool."},
+    {id:969,topic:"What to Wear 👕",stars:7,leftLetters:['B','O','Y'],overlapLetters:['K','N'],rightLetters:['D','E'],leftAnswer:"KNOBBY",rightAnswer:"KNEED",fact:"Sweatpants began as athletic training clothes in the early 20th century and became everyday casual wear."},
+    {id:970,topic:"Food & Drink 🍔",stars:10,amp:1,leftLetters:['L','S','T'],overlapLetters:['A'],rightLetters:['E','G','I','N','R','V'],leftAnswer:"SALT",rightAnswer:"VINEGAR",fact:"Salt and vinegar is a classic British chip flavour, and its tang comes from acetic acid."},
+    {id:971,topic:"Food & Drink 🍔",stars:7,leftLetters:['A','C','N','Y'],overlapLetters:['E'],rightLetters:['P','R'],leftAnswer:"CAYENNE",rightAnswer:"PEPPER",fact:"Cayenne peppers measure roughly 30,000 to 50,000 Scoville heat units."},
+    {id:972,topic:"Food & Drink 🍔",stars:9,leftLetters:['L','S'],overlapLetters:['A'],rightLetters:['C','E','I','N','P','T'],leftAnswer:"SALSA",rightAnswer:"PICANTE",fact:"Salsa is Spanish for sauce and picante means spicy."},
+    {id:973,topic:"People 👤",stars:8,leftLetters:['D','O'],overlapLetters:['N'],rightLetters:['A','C','E','L','M'],leftAnswer:"DON",rightAnswer:"MCLEAN",fact:"Don McLean's American Pie came out in 1971, and at more than eight minutes long it became one of the longest songs to reach number one in the US."},
+    {id:974,topic:"Food & Drink 🍔",stars:8,leftLetters:['H','N','T'],overlapLetters:['I'],rightLetters:['C','E','L','S'],leftAnswer:"THIN",rightAnswer:"SLICE",fact:"To cut a pie into eight even slices, cut it in half, then into quarters, then cut each quarter in half again."},
+    {id:975,topic:"Food & Drink 🍔",stars:9,leftLetters:['H','L','O','T'],overlapLetters:['A','C','E'],rightLetters:['M','R'],leftAnswer:"CHOCOLATE",rightAnswer:"CREAM",fact:"Chocolate cream pie is a diner classic made with rich chocolate custard in a crust and topped with whipped cream."},
+    {id:976,topic:"Food & Drink 🍔",stars:9,amp:1,leftLetters:['A','E','M'],overlapLetters:['C','R','Y'],rightLetters:['H','N','U'],leftAnswer:"CREAMY",rightAnswer:"CRUNCHY",fact:"In the US a product must be at least 90 percent peanuts to be called peanut butter."},
+    {id:977,topic:"Food & Drink 🍔",stars:8,leftLetters:['A','G','P','R'],overlapLetters:['E'],rightLetters:['J','L','Y'],leftAnswer:"GRAPE",rightAnswer:"JELLY",fact:"Peanut butter and jelly sandwiches were part of US military rations during World War II, helping make the pairing a lunchbox staple."},
+    {id:978,topic:"Food & Drink 🍔",stars:9,leftLetters:['H','I','T','W'],overlapLetters:['E'],rightLetters:['A','B','D','R'],leftAnswer:"WHITE",rightAnswer:"BREAD",fact:"Sliced bread was first sold in 1928 in Chillicothe, Missouri, using a machine invented by Otto Rohwedder."},
+    {id:979,topic:"Daily Life 🗓️",stars:10,leftLetters:['M','N','O','Z'],overlapLetters:['A'],rightLetters:['C','E','G','K','P'],leftAnswer:"AMAZON",rightAnswer:"PACKAGE",fact:"Bubble Wrap was invented in 1957 and was first sold as textured wallpaper before it became packaging."},
+    {id:980,topic:"Food & Drink 🍔",stars:5,leftLetters:['H','S','U'],overlapLetters:['P'],rightLetters:['O'],leftAnswer:"PUSH",rightAnswer:"POP",fact:"Push Pops are lollipops in a plastic tube that you push up to eat, and Topps introduced them in the 1980s."},
+    {id:981,topic:"Daily Life 🗓️",stars:9,leftLetters:['E','R'],overlapLetters:['A','C','L'],rightLetters:['I','P','S','T'],leftAnswer:"CLEAR",rightAnswer:"PLASTIC",fact:"The bubbles in bubble wrap are pockets of trapped air that cushion fragile items."},
+    {id:982,topic:"Travel ✈️",stars:10,leftLetters:['D','I','L','V'],overlapLetters:['A'],rightLetters:['O','P','R','S','T'],leftAnswer:"VALID",rightAnswer:"PASSPORT",fact:"Many countries require your passport to be valid for at least six months beyond the dates of your trip."},
+    {id:983,topic:"Travel ✈️",stars:11,leftLetters:['A','D','L','N','W'],overlapLetters:['O'],rightLetters:['E','I','M','S','V'],leftAnswer:"DOWNLOAD",rightAnswer:"MOVIES",fact:"Streaming services let you download movies to watch offline, a handy trick for long flights."},
+    {id:984,topic:"Travel ✈️",stars:6,leftLetters:['P'],overlapLetters:['E','T'],rightLetters:['I','R','S'],leftAnswer:"PET",rightAnswer:"SITTER",fact:"Many pet owners hire a sitter so their animals can stay at home in familiar surroundings while they travel."},
+    {id:985,topic:"Daily Life 🗓️",stars:5,leftLetters:['I'],overlapLetters:['C','K','T'],rightLetters:['O'],leftAnswer:"TICK",rightAnswer:"TOCK",fact:"The tick-tock of a mechanical clock comes from its escapement, which releases the gears in tiny steady steps."},
+    {id:986,topic:"Daily Life 🗓️",stars:8,leftLetters:['A','C','T','Y'],overlapLetters:['F','O','R'],rightLetters:['L'],leftAnswer:"FACTORY",rightAnswer:"FLOOR",fact:"The first time clock for workers was invented in 1888 by Willard Bundy, a jeweler in Auburn, New York."},
+    {id:987,topic:"Daily Life 🗓️",stars:8,leftLetters:['G','N','Q','U'],overlapLetters:['I','T'],rightLetters:['E','M'],leftAnswer:"QUITTING",rightAnswer:"TIME",fact:"Henry Ford's factories adopted the eight-hour workday in 1914, helping set the modern idea of a quitting time."},
+    {id:988,topic:"People 👤",stars:8,leftLetters:['C','H','I','S'],overlapLetters:['R'],rightLetters:['A','P','T'],leftAnswer:"CHRIS",rightAnswer:"PRATT",fact:"Chris Pratt voiced the cheerful minifigure Emmet in The Lego Movie in 2014."},
+    {id:989,topic:"Daily Life 🗓️",stars:9,leftLetters:['D','I','K'],overlapLetters:['S'],rightLetters:['E','N','P','R','T'],leftAnswer:"KIDS",rightAnswer:"PRESENT",fact:"The name LEGO comes from the Danish words leg godt, which mean play well."},
+    {id:990,topic:"Fun & Games 🎮",stars:11,amp:1,leftLetters:['B','C','I','K','R'],overlapLetters:['S'],rightLetters:['A','E','L','P','T'],leftAnswer:"BRICKS",rightAnswer:"PLATES",fact:"The LEGO brick's studs-and-tubes design was patented in 1958, and bricks from then still fit with bricks made today."},
+    {id:991,topic:"Food & Drink 🍔",stars:5,leftLetters:['Q'],overlapLetters:['B'],rightLetters:['I','R','S'],leftAnswer:"BBQ",rightAnswer:"RIBS",fact:"Kansas City is famous for barbecue, with slow-smoked meats finished in a thick, sweet tomato-based sauce."},
+    {id:992,topic:"People 👤",stars:12,leftLetters:['C','I','K','P','R','T'],overlapLetters:['A'],rightLetters:['E','H','M','O','S'],leftAnswer:"PATRICK",rightAnswer:"MAHOMES",fact:"Patrick Mahomes led the Kansas City Chiefs to Super Bowl wins in 2020, 2023 and 2024."},
+    {id:993,topic:"TV & Pop Culture 📺",stars:9,leftLetters:['B','U','Y'],overlapLetters:['R'],rightLetters:['E','I','L','P','S'],leftAnswer:"RUBY",rightAnswer:"SLIPPERS",fact:"In the 1939 film The Wizard of Oz, Dorothy's ruby slippers are what take her home to Kansas."},
+    {id:994,topic:"Travel ✈️",stars:9,leftLetters:['I','P','S'],overlapLetters:['A','R'],rightLetters:['C','E','F','N'],leftAnswer:"PARIS",rightAnswer:"FRANCE",fact:"Croissants are a symbol of French bakeries, though they descend from the Austrian kipferl."},
+    {id:995,topic:"Food & Drink 🍔",stars:10,leftLetters:['C','N','R','T'],overlapLetters:['E','S'],rightLetters:['A','D','H','P'],leftAnswer:"CRESCENT",rightAnswer:"SHAPED",fact:"Croissant is French for crescent, which describes the pastry's curved shape."},
+    {id:996,topic:"Food & Drink 🍔",stars:9,leftLetters:['F','K','L'],overlapLetters:['A','Y'],rightLetters:['P','R','S','T'],leftAnswer:"FLAKY",rightAnswer:"PASTRY",fact:"A croissant's flaky layers come from folding butter into the dough again and again, a technique called lamination."},
+    {id:997,topic:"Daily Life 🗓️",stars:11,leftLetters:['C','F','N','O','T','U'],overlapLetters:['E','I','S'],rightLetters:['A','D'],leftAnswer:"INFECTIOUS",rightAnswer:"DISEASE",fact:"Leprosy, also called Hansen's disease, is an infectious disease that is curable with multidrug therapy."},
+    {id:998,topic:"People 👤",stars:8,leftLetters:['H','M','O'],overlapLetters:['E','R','T'],rightLetters:['A','S'],leftAnswer:"MOTHER",rightAnswer:"TERESA",fact:"Mother Teresa won the Nobel Peace Prize in 1979 for her work caring for the poor, sick and dying in Kolkata, India."},
+    {id:999,topic:"Daily Life 🗓️",stars:7,leftLetters:['K'],overlapLetters:['I','N','S'],rightLetters:['E','L','O'],leftAnswer:"SKIN",rightAnswer:"LESIONS",fact:"Leprosy mainly affects the skin and nerves, and an early sign is pale or reddish patches of skin that may feel numb."},
 
 ];
 
@@ -2139,7 +2233,38 @@ const dailySets = [
     {e:883,m:884,h:885},
     {e:886,m:887,h:888},
         {e:889,m:890,h:891},
-        {e:892,m:893,h:894}
+        {e:892,m:893,h:894},
+        {e:910,m:911,h:912},
+        {e:913,m:914,h:915},
+        {e:916,m:917,h:918},
+        {e:919,m:920,h:921},
+        {e:922,m:923,h:924},
+        {e:925,m:926,h:927},
+        {e:928,m:929,h:930},
+        {e:931,m:932,h:933},
+        {e:907,m:908,h:909},
+        {e:934,m:935,h:936},
+        {e:937,m:938,h:939},
+        {e:940,m:941,h:942},
+        {e:943,m:944,h:945},
+        {e:946,m:947,h:948},
+        {e:949,m:950,h:951},
+        {e:952,m:953,h:954},
+        {e:955,m:956,h:957},
+        {e:958,m:959,h:960},
+        {e:961,m:962,h:963},
+        {e:964,m:965,h:966},
+        {e:967,m:968,h:969},
+        {e:970,m:971,h:972},
+        {e:973,m:974,h:975},
+        {e:976,m:977,h:978},
+        {e:979,m:980,h:981},
+        {e:982,m:983,h:984},
+        {e:985,m:986,h:987},
+        {e:988,m:989,h:990},
+        {e:991,m:992,h:993},
+        {e:994,m:995,h:996},
+        {e:997,m:998,h:999}
   ];
 
 
@@ -2577,6 +2702,11 @@ function tileSize(len){
   if(len<=9) return{size:34,font:17,gap:3};
   return{size:28,font:14,gap:2};
 }
+function curPuzForAmp(){
+  try{
+    return isTrial?trialPuzzle:((currentMode==="free"||currentMode==="daily")&&currentFreePuzzle?currentFreePuzzle:(currentPuzzleIdx===-1||currentPuzzleIdx===-99?trialPuzzle:puzzles[currentPuzzleIdx]));
+  }catch(e){return null;}
+}
 function renderTiles(container,slots,len,revealed,side){
   container.innerHTML="";
   const cur=side==="left"?currentLeftIdx:currentRightIdx;
@@ -2625,6 +2755,14 @@ function renderTiles(container,slots,len,revealed,side){
     tile.style.touchAction="manipulation";
     tile.style.webkitTapHighlightColor="transparent";
     container.appendChild(tile);
+  }
+  if(side==="left"){
+    const _p=curPuzForAmp();
+    if(_p&&_p.amp&&_p.leftAnswer&&_p.leftAnswer.length===len){
+      const amp=document.createElement("span");
+      amp.className="amp-sep";amp.textContent="&";
+      container.appendChild(amp);
+    }
   }
 }
 
@@ -2755,7 +2893,7 @@ function revealAnswer(){
     const remEl=document.getElementById("ps-remaining");
     if(speedEl)speedEl.textContent="That was a tough one!";
     if(starsEl)starsEl.textContent="The answer was:";
-    if(timeEl)timeEl.innerHTML=`<span style="font-size:20px;font-weight:900;color:var(--text);">${p.leftAnswer} / ${p.rightAnswer}</span>`;
+    if(timeEl)timeEl.innerHTML=`<span style="font-size:20px;font-weight:900;color:var(--text);">${p.leftAnswer} ${p.amp?"&":"/"} ${p.rightAnswer}</span>`;
     if(streakEl2)streakEl2.textContent="";
     if(remEl)remEl.innerHTML="";
     postSolveEl.style.display="flex";
@@ -2969,6 +3107,57 @@ async function shareResult(){
   }
 }
 
+
+/* ── THEME REVEAL (after all 3 dailies) ── */
+function showThemeReveal(dayN){
+  if(document.getElementById('theme-reveal-ov'))return;
+  const set=getTodaySet();
+  const rows=['e','m','h'].map(k=>{
+    const id=set[k];
+    const p=(typeof id==='string')?specialPuzzles[id]:getPuzzleById(id);
+    return p?`${p.leftAnswer} ${p.amp?'&':'/'} ${p.rightAnswer}`:'';
+  }).filter(Boolean);
+  const d=dateForNum(dayN);
+  const tk=d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';
+  const theme=(typeof dailyThemes!=='undefined'&&dailyThemes[tk])||'';
+  if(!theme||!rows.length)return;
+  if(!document.getElementById('theme-reveal-css')){
+    const st=document.createElement('style');st.id='theme-reveal-css';
+    st.textContent=`
+    #theme-reveal-ov{position:fixed;inset:0;z-index:99999;background:rgba(15,25,60,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Nunito',sans-serif;animation:trFade .3s ease}
+    #theme-reveal-ov .tr-card{background:var(--card,#fff);color:var(--text,#1e2d5a);border-radius:24px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 12px 48px rgba(0,0,0,.35)}
+    #theme-reveal-ov .tr-q{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+    #theme-reveal-ov .tr-row{font-size:clamp(17px,5vw,21px);font-weight:900;padding:9px 12px;margin:7px 0;border-radius:12px;background:var(--key-bg,#e8ecfa)}
+    #theme-reveal-ov .tr-stage{position:relative;height:84px;margin:16px 0 6px;display:flex;align-items:center;justify-content:center}
+    #theme-reveal-ov .tr-mark{font-size:54px;font-weight:900;color:#b84fa0}
+    #theme-reveal-ov .tr-theme{position:absolute;font-size:clamp(24px,7vw,32px);font-weight:900;opacity:0;transform:scale(.3)}
+    #theme-reveal-ov .tr-poof{position:absolute;font-size:64px;opacity:0;pointer-events:none}
+    #theme-reveal-ov.go .tr-mark{animation:trMark .45s ease forwards}
+    #theme-reveal-ov.go .tr-poof{animation:trPoof .6s ease .15s forwards}
+    #theme-reveal-ov.go .tr-theme{animation:trTheme .55s cubic-bezier(.2,1.4,.4,1) .4s forwards}
+    #theme-reveal-ov .tr-btn{width:100%;min-height:48px;border:none;border-radius:14px;background:#4f78ff;color:#fff;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+    @keyframes trFade{from{opacity:0}to{opacity:1}}
+    @keyframes trMark{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.25) rotate(-12deg)}100%{transform:scale(0);opacity:0}}
+    @keyframes trPoof{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1.9)}}
+    @keyframes trTheme{to{opacity:1;transform:scale(1)}}`;
+    document.head.appendChild(st);
+  }
+  const ov=document.createElement('div');ov.id='theme-reveal-ov';
+  ov.innerHTML=`<div class="tr-card">
+    <div class="tr-q">Can you guess today's theme? 🤔</div>
+    ${rows.map(r=>`<div class="tr-row">${r}</div>`).join('')}
+    <div class="tr-stage"><span class="tr-mark">?</span><span class="tr-poof">💨</span><span class="tr-theme"></span></div>
+    <button class="tr-btn" type="button">Reveal Theme ✨</button>
+  </div>`;
+  ov.querySelector('.tr-theme').textContent=theme;
+  const btn=ov.querySelector('.tr-btn');
+  btn.addEventListener('click',()=>{
+    if(ov.classList.contains('go')){ov.remove();return;}
+    ov.classList.add('go');btn.textContent='Nice! 🎉';
+  });
+  document.body.appendChild(ov);
+}
+
 async function shareVendy(){
   const shareUrl="https://playvendy.com/";
   const shareText="Play Vendy — the Venn word game! A new puzzle every day.";
@@ -3022,6 +3211,7 @@ function enterAnswer(){
             // Reveal today's theme!
             const badge=document.getElementById('theme-badge');
             if(badge&&badge.textContent){badge.style.display='block';}
+            setTimeout(()=>{try{showThemeReveal(dayN);}catch(e){}},2200);
           }
           saveStats();
         }
@@ -3518,6 +3708,37 @@ const dailyThemes={
       '2026-12-29':'💙 Blue Christmas',
       '2026-12-30':'🥓 National Bacon Day',
       '2026-12-31':"🥂 New Year's Eve",
+      '2027-01-01':"🍅 Bloody Mary Day",
+      '2027-01-02':"🚀 Science Fiction Day",
+      '2027-01-03':"📖 JRR Tolkien Day",
+      '2027-01-04':"🍝 Spaghetti Day",
+      '2027-01-05':"🎬 National Screenwriters Day",
+      '2027-01-06':"🔨 National Smith Day",
+      '2027-01-07':"🏀 Harlem Globetrotters Day",
+      '2027-01-08':"🛁 National Bubble Bath Day",
+      '2027-01-09':"🍑 National Apricot Day",
+      '2027-01-10':"🍽️ National Sunday Supper Day",
+      '2027-01-11':"🗂️ National Clean Your Desk Day",
+      '2027-01-12':"🧑‍🦰 Kiss a Ginger Day",
+      '2027-01-13':"🏷️ National Sticker Day",
+      '2027-01-14':"🐶 National Dress Up Your Pet Day",
+      '2027-01-15':"🍊 National Fresh Squeezed Juice Day",
+      '2027-01-16':"🍲 Soup Swap Day",
+      '2027-01-17':"❄️ World Snow Day",
+      '2027-01-18':"🍯 National Winnie The Pooh Day",
+      '2027-01-19':"🍿 National Popcorn Day",
+      '2027-01-20':"🧀 National Cheese Lovers Day",
+      '2027-01-21':"👖 International Sweatpants Day",
+      '2027-01-22':"🌶️ National Hot Sauce Day",
+      '2027-01-23':"🥧 National Pie Day",
+      '2027-01-24':"🥜 National Peanut Butter Day",
+      '2027-01-25':"🫧 National Bubble Wrap Day",
+      '2027-01-26':"🏖️ National Plan for Vacation Day",
+      '2027-01-27':"⏰ Punch the Clock Day",
+      '2027-01-28':"🧱 International LEGO Day",
+      '2027-01-29':"🌾 Kansas Day",
+      '2027-01-30':"🥐 National Croissant Day",
+      '2027-01-31':"🌍 World Leprosy Day",
     };
 function refreshIntroState(){
   const todayN=getDailyNum();
@@ -3759,6 +3980,37 @@ function refreshIntroState(){
       '2026-12-29':'💙 Blue Christmas',
       '2026-12-30':'🥓 National Bacon Day',
       '2026-12-31':"🥂 New Year's Eve",
+      '2027-01-01':"🍅 Bloody Mary Day",
+      '2027-01-02':"🚀 Science Fiction Day",
+      '2027-01-03':"📖 JRR Tolkien Day",
+      '2027-01-04':"🍝 Spaghetti Day",
+      '2027-01-05':"🎬 National Screenwriters Day",
+      '2027-01-06':"🔨 National Smith Day",
+      '2027-01-07':"🏀 Harlem Globetrotters Day",
+      '2027-01-08':"🛁 National Bubble Bath Day",
+      '2027-01-09':"🍑 National Apricot Day",
+      '2027-01-10':"🍽️ National Sunday Supper Day",
+      '2027-01-11':"🗂️ National Clean Your Desk Day",
+      '2027-01-12':"🧑‍🦰 Kiss a Ginger Day",
+      '2027-01-13':"🏷️ National Sticker Day",
+      '2027-01-14':"🐶 National Dress Up Your Pet Day",
+      '2027-01-15':"🍊 National Fresh Squeezed Juice Day",
+      '2027-01-16':"🍲 Soup Swap Day",
+      '2027-01-17':"❄️ World Snow Day",
+      '2027-01-18':"🍯 National Winnie The Pooh Day",
+      '2027-01-19':"🍿 National Popcorn Day",
+      '2027-01-20':"🧀 National Cheese Lovers Day",
+      '2027-01-21':"👖 International Sweatpants Day",
+      '2027-01-22':"🌶️ National Hot Sauce Day",
+      '2027-01-23':"🥧 National Pie Day",
+      '2027-01-24':"🥜 National Peanut Butter Day",
+      '2027-01-25':"🫧 National Bubble Wrap Day",
+      '2027-01-26':"🏖️ National Plan for Vacation Day",
+      '2027-01-27':"⏰ Punch the Clock Day",
+      '2027-01-28':"🧱 International LEGO Day",
+      '2027-01-29':"🌾 Kansas Day",
+      '2027-01-30':"🥐 National Croissant Day",
+      '2027-01-31':"🌍 World Leprosy Day",
     };
     const theme=themes[key];
     if(theme){badge.textContent=theme;badge.style.display='inline-block';}  // visible on intro screen
